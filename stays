@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Stays | StayEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-container"><a class="logo" href="index.html">◆ StayEasy</a>
+            <nav class="nav-links"><a class="" href="index.html">Home</a><a class="active" href="stays.html">Stays</a><a
+                    class="" href="experiences.html">Experiences</a><a class="" href="about.html">About</a><a class=""
+                    href="contact.html">Contact</a><a href="host.html">Become a host</a></nav>
+            <div class="nav-actions"><a class="login-link" href="login.html">Login</a><a class="signup-btn"
+                    href="signup.html">Sign up</a><button class="theme-btn" id="theme-toggle">◐</button></div><button
+                class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1>Find your perfect stay</h1>
+                <p>Explore homes, apartments, villas and unique places.</p>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <div class="filter-bar"><input id="stay-search" placeholder="Search by name or location"><select
+                        id="price-filter">
+                        <option value="999999">Any price</option>
+                        <option value="3500">Under ₹3,500</option>
+                        <option value="5000">Under ₹5,000</option>
+                        <option value="7000">Under ₹7,000</option>
+                    </select></div>
+                <div class="stays-grid">
+                    <article class="property-card" data-id="villa-goa" data-price="6500">
+                        <div class="property-image"><img
+                                src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80"
+                                alt="Luxury Villa"><button class="wishlist-btn">♡</button></div>
+                        <div class="property-info">
+                            <div class="property-title-row">
+                                <h3>Luxury Villa</h3><span>★ 4.9</span>
+                            </div>
+                            <p class="property-location">Goa, India</p>
+                            <p class="property-details">4 guests · 2 bedrooms · 2 beds</p>
+                            <div class="property-price"><strong>₹6500</strong> <span>night</span></div><a
+                                class="primary-btn" style="margin-top:12px;width:100%"
+                                href="property.html?id=villa-goa">View property</a>
+                        </div>
+                    </article>
+                    <article class="property-card" data-id="mumbai" data-price="3200">
+                        <div class="property-image"><img
+                                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
+                                alt="Modern Apartment"><button class="wishlist-btn">♡</button></div>
+                        <div class="property-info">
+                            <div class="property-title-row">
+                                <h3>Modern Apartment</h3><span>★ 4.8</span>
+                            </div>
+                            <p class="property-location">Mumbai, India</p>
+                            <p class="property-details">4 guests · 2 bedrooms · 2 beds</p>
+                            <div class="property-price"><strong>₹3200</strong> <span>night</span></div><a
+                                class="primary-btn" style="margin-top:12px;width:100%"
+                                href="property.html?id=mumbai">View property</a>
+                        </div>
+                    </article>
+                    <article class="property-card" data-id="bhopal" data-price="4800">
+                        <div class="property-image"><img
+                                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+                                alt="Modern Family House"><button class="wishlist-btn">♡</button></div>
+                        <div class="property-info">
+                            <div class="property-title-row">
+                                <h3>Modern Family House</h3><span>★ 4.7</span>
+                            </div>
+                            <p class="property-location">Bhopal, India</p>
+                            <p class="property-details">4 guests · 2 bedrooms · 2 beds</p>
+                            <div class="property-price"><strong>₹4800</strong> <span>night</span></div><a
+                                class="primary-btn" style="margin-top:12px;width:100%"
+                                href="property.html?id=bhopal">View property</a>
+                        </div>
+                    </article>
+                    <article class="property-card" data-id="delhi" data-price="5200">
+                        <div class="property-image"><img
+                                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80"
+                                alt="Premium Apartment"><button class="wishlist-btn">♡</button></div>
+                        <div class="property-info">
+                            <div class="property-title-row">
+                                <h3>Premium Apartment</h3><span>★ 4.9</span>
+                            </div>
+                            <p class="property-location">Delhi, India</p>
+                            <p class="property-details">4 guests · 2 bedrooms · 2 beds</p>
+                            <div class="property-price"><strong>₹5200</strong> <span>night</span></div><a
+                                class="primary-btn" style="margin-top:12px;width:100%"
+                                href="property.html?id=delhi">View property</a>
+                        </div>
+                    </article>
+                    <article class="property-card" data-id="jaipur" data-price="4100">
+                        <div class="property-image"><img
+                                src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=80"
+                                alt="Royal Jaipur Home"><button class="wishlist-btn">♡</button></div>
+                        <div class="property-info">
+                            <div class="property-title-row">
+                                <h3>Royal Jaipur Home</h3><span>★ 4.8</span>
+                            </div>
+                            <p class="property-location">Jaipur, India</p>
+                            <p class="property-details">4 guests · 2 bedrooms · 2 beds</p>
+                            <div class="property-price"><strong>₹4100</strong> <span>night</span></div><a
+                                class="primary-btn" style="margin-top:12px;width:100%"
+                                href="property.html?id=jaipur">View property</a>
+                        </div>
+                    </article>
+                    <article class="property-card" data-id="manali" data-price="3500">
+                        <div class="property-image"><img
+                                src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80"
+                                alt="Mountain Cabin"><button class="wishlist-btn">♡</button></div>
+                        <div class="property-info">
+                            <div class="property-title-row">
+                                <h3>Mountain Cabin</h3><span>★ 4.9</span>
+                            </div>
+                            <p class="property-location">Manali, India</p>
+                            <p class="property-details">4 guests · 2 bedrooms · 2 beds</p>
+                            <div class="property-price"><strong>₹3500</strong> <span>night</span></div><a
+                                class="primary-btn" style="margin-top:12px;width:100%"
+                                href="property.html?id=manali">View property</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand"><a class="logo" href="index.html">◆ StayEasy</a>
+                    <p>Beautiful stays and unforgettable experiences for every journey.</p>
+                    <div class="social-links"><a href="#">f</a><a href="#">◎</a><a href="#">𝕏</a></div>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3><a href="about.html">About</a><a href="contact.html">Contact</a><a
+                        href="#">Careers</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Explore</h3><a href="stays.html">Stays</a><a href="experiences.html">Experiences</a><a
+                        href="wishlist.html">Wishlist</a><a href="host.html">Host</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3><a href="#">Help</a><a href="#">Safety</a><a href="#">Terms</a><a
+                        href="#">Privacy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 StayEasy. All rights reserved.</p>
+                <div><a href="#">Privacy</a> <a href="#">Terms</a></div>
+            </div>
+        </div>
+    </footer>
+    <div class="toast"></div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
