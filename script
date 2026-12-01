@@ -1,0 +1,29 @@
+(() => {
+ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+ const toast=(msg)=>{const el=$('.toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(window.__stayToast);window.__stayToast=setTimeout(()=>el.classList.remove('show'),2600)};
+ const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
+ const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+ // Theme preference
+ if(read('stayeasy-theme','light')==='dark')document.body.classList.add('dark');
+ $('#theme-toggle')?.addEventListener('click',()=>{document.body.classList.toggle('dark');write('stayeasy-theme',document.body.classList.contains('dark')?'dark':'light')});
+ // Mobile navigation
+ $('#mobile-menu-btn')?.addEventListener('click',()=>$('.nav-links')?.classList.toggle('open'));
+ // Wishlist works in this browser using localStorage.
+ const saved=()=>read('stayeasy-wishlist',[]);
+ const refreshWishlist=()=>{$$('.property-card').forEach(card=>{const btn=$('.wishlist-btn',card);if(btn){const yes=saved().includes(card.dataset.id);btn.classList.toggle('saved',yes);btn.textContent=yes?'♥':'♡'}})};
+ $$('.wishlist-btn').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();const id=btn.closest('.property-card')?.dataset.id;if(!id)return;let list=saved();list=list.includes(id)?list.filter(x=>x!==id):[...list,id];write('stayeasy-wishlist',list);refreshWishlist();if($('#wishlist-grid'))renderWishlist();toast(list.includes(id)?'Added to your wishlist':'Removed from wishlist')}));
+ function renderWishlist(){const grid=$('#wishlist-grid');if(!grid)return;const list=saved();let count=0;$$('.property-card',grid).forEach(card=>{card.hidden=!list.includes(card.dataset.id);if(!card.hidden)count++});let empty=$('#wishlist-empty');if(!count){if(!empty){empty=document.createElement('p');empty.id='wishlist-empty';empty.className='empty-state';empty.textContent='Your wishlist is empty. Save a stay you love to see it here.';grid.after(empty)}}else empty?.remove()}
+ refreshWishlist();renderWishlist();
+ // Stay filters
+ const search=$('#stay-search'),price=$('#price-filter');function filterStays(){const q=(search?.value||'').toLowerCase().trim(),max=Number(price?.value||Infinity);$$('.stays-grid .property-card').forEach(card=>{const hay=card.innerText.toLowerCase();card.hidden=!(hay.includes(q)&&Number(card.dataset.price||0)<=max)})}search?.addEventListener('input',filterStays);price?.addEventListener('change',filterStays);
+ // Home search forwards location to stays page.
+ $('[data-search-form]')?.addEventListener('submit',e=>{e.preventDefault();const loc=$('[name="location"]',e.currentTarget)?.value||'';location.href='stays.html'+(loc?'?location='+encodeURIComponent(loc):'')});
+ if(search&&new URLSearchParams(location.search).has('location')){search.value=new URLSearchParams(location.search).get('location');filterStays()}
+ // Front-end demo authentication only. Never use this for real passwords/accounts.
+ $$('[data-auth-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());const users=read('stayeasy-demo-users',[]);if(form.dataset.type==='signup'){if(users.some(u=>u.email===data.email)){toast('An account with this email already exists');return}users.push({name:data.name,email:data.email,password:data.password});write('stayeasy-demo-users',users);write('stayeasy-demo-session',{name:data.name,email:data.email});toast('Demo account created successfully');setTimeout(()=>location.href='index.html',800)}else{const user=users.find(u=>u.email===data.email&&u.password===data.password);if(!user){toast('Email/password not found. Create a demo account first.');return}write('stayeasy-demo-session',{name:user.name,email:user.email});toast('Welcome back, '+user.name);setTimeout(()=>location.href='index.html',800)}}));
+ // Contact and host forms are local demo confirmations; no message is sent to a server.
+ $('[data-contact-form]')?.addEventListener('submit',e=>{e.preventDefault();toast('Thanks! Demo form submitted on this device.');e.currentTarget.reset()});
+ $('[data-host-form]')?.addEventListener('submit',e=>{e.preventDefault();const records=read('stayeasy-demo-hosts',[]);records.push({createdAt:new Date().toISOString(),values:Object.fromEntries(new FormData(e.currentTarget).entries())});write('stayeasy-demo-hosts',records);toast('Property saved in this browser demo.');e.currentTarget.reset()});
+ // Booking form demo validation.
+ $('[data-booking-form]')?.addEventListener('submit',e=>{e.preventDefault();const [start,end]=[$('input[type="date"]',e.currentTarget),$$('input[type="date"]',e.currentTarget)[1]];if(start?.value&&end?.value&&new Date(end.value)<=new Date(start.value)){toast('Check-out must be after check-in');return}toast('Demo reservation request complete — no payment or real booking was made.')});
+})();
